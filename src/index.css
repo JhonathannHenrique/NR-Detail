@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Adicione este código no final do seu arquivo src/index.css */
+
+/* Bloqueia a seleção e o arrastar de todas as imagens */
+img {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE10+/Edge */
+  user-select: none;         /* Padrão */
+
+  -webkit-user-drag: none;   /* Impede que a imagem seja arrastada no Chrome/Safari */
+  pointer-events: none;      /* Impede cliques e outros eventos do mouse na própria imagem */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
