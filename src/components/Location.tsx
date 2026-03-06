@@ -81,7 +81,7 @@ const Location = () => {
             <div className="space-y-3">
               <div className="flex items-center justify-center gap-3">
                 <Clock className="h-5 w-5 text-[#00a2c9]" />
-                <span className="text-gray-300">Sabado e Domingo: das 8h às 18h</span>
+                <span className="text-gray-300">De Segunda a Sábado: das 8h às 18h</span>
               </div>
             </div>
           </div>

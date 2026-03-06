@@ -3,11 +3,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // 1. IMAGENS IMPORTADAS
 // Imagens para Desktop
+import imgCarrousel0 from "@/assets/bannerPlano-PC.png";
 import imgCarrousel1 from "@/assets/BannerLavacao-pc.png";
 import imgCarrousel2 from "@/assets/BannerPolimento-pc.png";
 // Imagens para Celular
-import imgCarrousel3 from "@/assets/BannerLavacao-Celular.png";
-import imgCarrousel4 from "@/assets/BannerPolimento-Celular.png";
+import imgCarrousel3 from "@/assets/bannerPlano-cell.png";
+import imgCarrousel4 from "@/assets/BannerLavacao-Celular.png";
+import imgCarrousel5 from "@/assets/BannerPolimento-Celular.png";
 
 // ===============================================================
 // COMPONENTE CAROUSEL (ALTERAÇÕES FEITAS AQUI)
@@ -99,8 +101,8 @@ const Carousel = ({ images = [] }) => {
 // ===============================================================
 const CarouselDemonstracao = () => {
   // 2. Definimos as duas listas de imagens
-  const desktopImages = [imgCarrousel1, imgCarrousel2];
-  const mobileImages = [imgCarrousel3, imgCarrousel4];
+  const desktopImages = [imgCarrousel0, imgCarrousel1, imgCarrousel2];
+  const mobileImages = [imgCarrousel3, imgCarrousel4, imgCarrousel5];
 
   // 3. Criamos um estado para guardar a lista de imagens correta
   const [imagesToDisplay, setImagesToDisplay] = useState([]);

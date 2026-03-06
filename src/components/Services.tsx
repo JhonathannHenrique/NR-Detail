@@ -1,259 +1,317 @@
+"use client";
 import { useState, useEffect } from "react";
-// Importe o Swiper e seus módulos
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Pagination, EffectCoverflow, Navigation } from "swiper/modules";
+import { Check, X } from "lucide-react";
 
-// Importe os estilos do Swiper para o carrossel funcionar corretamente
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
+import "swiper/css/navigation";
+import "swiper/css/effect-coverflow";
 
-// Suas imagens existentes
-import frontImg1 from "@/assets/LavagemTecnica-Frontal.png";
-import backImg1 from "@/assets/LavagemTecnica-Verso.png";
-import frontImg2 from "@/assets/Polimento-Frontal.jpg";
-import backImg2 from "@/assets/Polimento-Verso.jpg";
+// NOVAS IMAGENS IMPORTADAS
+import pg02 from "@/assets/pg 02.png";
+import pg03 from "@/assets/pg 03.png";
+import pg04 from "@/assets/pg 04.png";
+import pg05 from "@/assets/pg 05.png";
+import pg06 from "@/assets/pg 06.png";
+import pg07 from "@/assets/pg 07.png";
+import pg09 from "@/assets/pg 09.png";
 
-// --- IMAGENS DO PORTFÓLIO IMPORTADAS CORRETAMENTE ---
-import portfolioImg1 from "@/assets/IMG_1.jpeg";
-import portfolioImg2 from "@/assets/IMG_2.jpeg";
-import portfolioImg3 from "@/assets/IMG_3.jpeg";
-import portfolioImg4 from "@/assets/IMG_4.jpeg";
-import portfolioImg5 from "@/assets/IMG_5.jpeg";
-import portfolioImg6 from "@/assets/IMG_6.jpeg";
-import portfolioImg7 from "@/assets/IMG_7.jpeg";
-import portfolioImg8 from "@/assets/IMG_8.jpeg";
-import portfolioImg9 from "@/assets/IMG_9.jpeg";
-import portfolioImg10 from "@/assets/IMG_10.jpeg";
-import portfolioImg11 from "@/assets/IMG_11.jpeg";
-import portfolioImg12 from "@/assets/IMG_12.jpeg";
-import portfolioImg13 from "@/assets/IMG_13.jpeg";
-import portfolioImg14 from "@/assets/IMG_14.jpeg";
-import portfolioImg15 from "@/assets/IMG_15.jpeg";
-import portfolioImg16 from "@/assets/IMG_16.jpeg";
-import portfolioImg17 from "@/assets/IMG_17.jpeg";
-import portfolioImg18 from "@/assets/IMG_18.jpeg";
-
-
-// Array com as imagens importadas para o carrossel
-const portfolioImages = [
-  portfolioImg1,
-  portfolioImg2,
-  portfolioImg3,
-  portfolioImg4,
-  portfolioImg5,
-  portfolioImg6,
-  portfolioImg7,
-  portfolioImg8,
-  portfolioImg9,
-  portfolioImg10,
-  portfolioImg11,
-  portfolioImg12,
-  portfolioImg13,
-  portfolioImg14,
-  portfolioImg15,
-  portfolioImg16,
-  portfolioImg17,
-  portfolioImg18,
+// CORREÇÃO: Tipando como any[] para permitir o acesso a .src (comum em imports de imagem no Next.js/Webpack)
+const portfolioImages: any[] = [
+  pg02, pg03, pg04, pg05, pg06, pg07, pg09
 ];
 
-
-type Service = {
-  id: string;
-  title: string;
-  description: string;
+type Service = { 
+  id: string; 
+  title: string; 
+  description: string; 
+  calendarLink: string; 
 };
 
-
 const ServicesSection = () => {
-  const servicesData: Service[] = [
-    { id: "lavagem-convencional", title: "Lavagem Convencional", description: "A partir de R$ 40,00" },
-    { id: "lavagem-com_cera", title: "Lavagem + aplicação de cera", description: "A partir de R$ 70,00" },
-    { id: "polimento-comercial", title: "Polimento Comercial", description: "A partir de R$ 300,00" },
-    { id: "polimento-tecnico", title: "Polimento Técnico", description: "A partir de R$ 500,00" }
-  ];
+  const [activeTab, setActiveTab] = useState<'lavagem' | 'higienizacao' | 'polimento'>('lavagem');
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isPortfolioModalOpen, setIsPortfolioModalOpen] = useState(false); // Novo estado para o modal do portfólio
-  const [isFlipped, setIsFlipped] = useState({ card1: false, card2: false });
+  const [isPortfolioModalOpen, setIsPortfolioModalOpen] = useState(false);
 
+  // Mapeamento dos serviços com todos os links atualizados
+  const servicesData: Service[] = [
+    { 
+        id: "lavagem-comum", 
+        title: "Lavagem Comum", 
+        description: "2 horas", 
+        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3j8tHxemtodEAcX1dzQHs64mWPHwBFV-DYVOZszXKsNAf3Vi43UHK28-yihcBOKs3yHQA5RcAl?gv=true" 
+    },
+    { 
+        id: "lavagem-plus", 
+        title: "Lavagem Plus", 
+        description: "3 horas", 
+        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0RDbpj9FWrKYw1RmmCWnJnMB_DFSn159b1PHCLj6NBgTfmxLjFJJKJShIbrFvEyeeU8S8VrvxD?gv=true" 
+    },
+    { 
+        id: "lavagem-detalhada", 
+        title: "Lavagem Detalhada", 
+        description: "5 horas", 
+        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ09VF1QTnKA0ttgWOcKoRpYJ1XEt31yfze7_qZiokRuJDqUNFQoaMfxdD6ENf7rxsOurbx-J6Oy?gv=true" 
+    },
+    { 
+        id: "polimento-comercial", 
+        title: "Polimento Comercial", 
+        description: "1 dia", 
+        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ24m4ym474vcZb3Z8iCIN4ULIueBoRqgfyLVO8Ng2kMyRt2SoJTPU4fXDH5duAtR0r7zLWQz2uT?gv=true" 
+    },
+    { 
+        id: "polimento-tecnico", 
+        title: "Polimento Técnico", 
+        description: "1 dia", 
+        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3T9cDqDvhWz7ds0pdS0I0FYK3ejoR3Ufb1wgSNe3wNdWMtu5NB0s4AYrnLHsL8TIqiSdn0Pe-o?gv=true" 
+    },
+    { 
+        id: "higienizacao", 
+        title: "Higienização", 
+        description: "2 dias", 
+        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3S6tugFZ01nO6x-Ii2PzxlrtYUOdaXNpUkGAVTCy9faEbnjlfVoOhtasAJ_ZDJn-BVPpj7z3Qn?gv=true" 
+    },
+    { 
+        id: "polimento-e-higienizacao", 
+        title: "Polimento + Higienização", 
+        description: "3 dias", 
+        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ38ffZu_v2_M0kXFkPY2U2C-ElaH2OhcOQTKdP75FVBc8gJ_l90rF-PZcfHdsCqZngq2Czob_8p?gv=true" 
+    }
+  ];
 
-  const handleFlip = (cardId: 'card1' | 'card2') => {
-    setIsFlipped(prevState => ({ ...prevState, [cardId]: !prevState[cardId] }));
-  };
+  const lavagemResumo = [
+    { name: "Lavagem com Shampoo pH Neutro", s: true, c: true, d: true },
+    { name: "Limpeza de Rodas e Caixas de Rodas", s: true, c: true, d: true },
+    { name: "Secagem Técnica com Microfibra", s: true, c: true, d: true },
+    { name: "Aplicação de Cera Protetora", s: false, c: true, d: true },
+    { name: "Realce de Brilho e Proteção UV", s: false, c: true, d: true },
+    { name: "Limpeza com Pincéis (Emblemas/Grades)", s: false, c: false, d: true },
+    { name: "Revitalização de Plásticos Externos", s: false, c: false, d: true },
+    { name: "Inspeção sob Iluminação Premium", s: false, c: false, d: true },
+  ];
 
+  const higienizacaoResumo = [
+    { name: "Aspiração Completa de Bancos/Carpetes", c: true, p: true },
+    { name: "Limpeza de Painel e Plásticos Internos", c: true, p: true },
+    { name: "Limpeza de Saídas de Ar e Vidros", c: true, p: true },
+    { name: "Extração Profissional de Sujeira", c: false, p: true },
+    { name: "Limpeza Profunda do Teto", c: false, p: true },
+    { name: "Higienização de Cintos de Segurança", c: false, p: true },
+    { name: "Tratamento e Hidratação de Couro", c: false, p: true },
+    { name: "Eliminação de Ácaros e Bactérias", c: false, p: true },
+  ];
 
-  const googleCalendarLink = "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3j8tHxemtodEAcX1dzQHs64mWPHwBFV-DYVOZszXKsNAf3Vi43UHK28-yihcBOKs3yHQA5RcAl?gv=true";
-
+  const polimentoResumo = [
+    { name: "Avaliação da Condição da Pintura", c: true, t: true },
+    { name: "Correção de Riscos e Hologramas", c: true, t: true },
+    { name: "Recuperação de Brilho e Cor", c: true, t: true },
+    { name: "Medição de Espessura de Verniz", c: false, t: true },
+    { name: "Correção em 3 Etapas (Corte/Refino/Lustro)", c: false, t: true },
+    { name: "Nivelamento Controlado da Superfície", c: false, t: true },
+    { name: "Resultado com Máxima Nitidez", c: false, t: true },
+    { name: "Aplicação de Proteção Pós-Polimento", c: true, t: true },
+  ];
 
   useEffect(() => {
-    // Gerencia o overflow do body para ambos os modais
     const modalIsOpen = isModalOpen || isPortfolioModalOpen;
     document.body.style.overflow = modalIsOpen ? 'hidden' : 'auto';
     return () => { document.body.style.overflow = 'auto'; };
   }, [isModalOpen, isPortfolioModalOpen]);
 
-
-  const handleServiceClick = (service: Service) => {
-    setSelectedService(service);
-    setIsModalOpen(true);
-  };
-
-
-  const closeBookingModal = () => {
-    setIsModalOpen(false);
-  };
-
-
-  // Funções para o novo modal de portfólio
-  const openPortfolioModal = () => {
-    setIsPortfolioModalOpen(true);
-  };
-
-
-  const closePortfolioModal = () => {
-    setIsPortfolioModalOpen(false);
-  };
-
-
   return (
     <>
-      <section className="py-16 bg-black">
+      <section className="py-16 bg-black overflow-hidden">
         <div className="container mx-auto px-6">
-          <div className="bg-[#00a2c9] text-center py-4 mb-12 rounded-2xl">
-            <h2 className="text-2xl font-bold text-white">Nossos Serviços</h2>
+          <div className="bg-[#00a2c9] text-center py-4 mb-12 rounded-2xl shadow-[0_0_20px_rgba(0,162,201,0.4)]">
+            <h2 className="text-2xl font-bold text-white uppercase tracking-widest">Nossos Serviços</h2>
           </div>
-
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-4 max-w-2xl mx-auto">
             {servicesData.map(service => (
               <div
                 key={service.id}
-                className="flex flex-col p-6 rounded-2xl shadow-md text-center cursor-pointer transition-all bg-gray-900 hover:shadow-xl hover:ring-2 hover:ring-[#00a2c9]"
-                onClick={() => handleServiceClick(service)}
+                className="flex flex-row justify-between items-center p-5 rounded-2xl border border-gray-800 bg-gradient-to-br from-gray-900 to-black cursor-pointer transition-all hover:border-[#00a2c9] hover:shadow-[0_0_15px_rgba(0,162,201,0.3)] group"
+                onClick={() => { setSelectedService(service); setIsModalOpen(true); }}
               >
-                <h3 className="text-xl font-bold text-[#00a2c9] mb-2 flex-grow">{service.title}</h3>
-                <p className="text-gray-300 font-semibold">{service.description}</p>
+                <h3 className="text-base md:text-xl font-bold text-white group-hover:text-[#00a2c9] transition-colors pr-4">{service.title}</h3>
+                <div className="whitespace-nowrap px-3 py-1 rounded-full bg-gray-800 text-[#00a2c9] text-xs md:text-sm font-semibold border border-gray-700 group-hover:border-[#00a2c9]">{service.description}</div>
               </div>
             ))}
           </div>
+        </div>
 
-
-          <div className="mt-16">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-y-8 md:gap-x-8 items-center">
-
-              {/* === CARD 1 VIRÁVEL === */}
-              <div className="aspect-[4/3] w-full md:w-5/6 mx-auto cursor-pointer group [perspective:1000px]" onClick={() => handleFlip('card1')}>
-                <div
-                  className={`relative w-full h-full transition-all duration-700 [transform-style:preserve-3d] ${isFlipped.card1 ? "[transform:rotateY(180deg)]" : ""}`}
-                >
-                  <div className="absolute inset-0 [backface-visibility:hidden]">
-                    <div className="w-full h-full rounded-lg overflow-hidden shadow-lg">
-                      <img src={frontImg1} className="w-full h-full object-cover" />
-                    </div>
-                  </div>
-                  <div className="absolute inset-0 [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                    <div className="w-full h-full rounded-lg overflow-hidden shadow-lg">
-                      <img src={backImg1} className="w-full h-full object-cover" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* === CARD 2 VIRÁVEL === */}
-              <div className="aspect-[4/3] w-full md:w-5/6 mx-auto cursor-pointer group [perspective:1000px]" onClick={() => handleFlip('card2')}>
-                <div
-                  className={`relative w-full h-full transition-all duration-700 [transform-style:preserve-3d] ${isFlipped.card2 ? "[transform:rotateY(180deg)]" : ""}`}
-                >
-                  <div className="absolute inset-0 [backface-visibility:hidden]">
-                    <div className="w-full h-full rounded-lg overflow-hidden shadow-lg">
-                      <img src={frontImg2} className="w-full h-full object-cover" />
-                    </div>
-                  </div>
-                  <div className="absolute inset-0 [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                    <div className="w-full h-full rounded-lg overflow-hidden shadow-lg">
-                      <img src={backImg2} className="w-full h-full object-cover" />
-                    </div>
-                  </div>
-                </div>
-              </div>
+        {/* Efeito de Scroll Infinito */}
+        <div className="mt-20 relative w-full flex flex-col gap-0">
+          <div className="w-[110%] -ml-[5%] bg-[#00a2c9] py-4 rotate-2 z-10 relative overflow-hidden border-y border-white/10">
+            <div className="flex whitespace-nowrap animate-scroll-right">
+              {[...Array(10)].map((_, i) => (
+                <h2 key={i} className="text-white text-3xl md:text-5xl font-black mx-6 tracking-tighter italic">BRILHO QUE PROTEGE.</h2>
+              ))}
             </div>
-
-            {/* === LINK PARA O PORTFÓLIO === */}
-            <div className="text-center mt-12">
-              <a
-                onClick={openPortfolioModal}
-                className="text-[#00a2c9] font-bold text-lg cursor-pointer hover:underline"
-              >
-                Veja aqui meu portfólio
-              </a>
-            </div>
-
-
           </div>
+          <div className="w-[110%] -ml-[5%] bg-white py-4 -rotate-2 mt-[-25px] z-20 relative overflow-hidden shadow-2xl">
+            <div className="flex whitespace-nowrap animate-scroll-left">
+              {[...Array(10)].map((_, i) => (
+                <h2 key={i} className="text-[#00a2c9] text-3xl md:text-5xl font-black mx-6 tracking-tighter italic">CUIDADO QUE VALORIZA.</h2>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Tabelas de Detalhes Técnicos */}
+        <div className="container mx-auto px-6 mt-24">
+          <div className="text-center mb-10">
+            <h3 className="text-3xl font-black text-white uppercase tracking-tighter italic">Detalhes Técnicos</h3>
+            <p className="text-gray-400 text-sm mt-2">Escolha a categoria e compare os níveis de cuidado</p>
+          </div>
+
+          <div className="flex justify-center gap-2 mb-12 bg-gray-900/50 p-1.5 rounded-full max-w-md mx-auto border border-gray-800">
+            {(['lavagem', 'higienizacao', 'polimento'] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`flex-1 py-3 rounded-full text-xs font-bold uppercase transition-all ${activeTab === tab ? 'bg-[#00a2c9] text-white shadow-lg' : 'text-gray-500 hover:text-white'}`}
+              >
+                {tab === 'lavagem' && "Lavação"}
+                {tab === 'higienizacao' && "Interior"}
+                {tab === 'polimento' && "Estética"}
+              </button>
+            ))}
+          </div>
+
+          {/* Versão Mobile (Cards) */}
+          <div className="md:hidden">
+            <Swiper spaceBetween={20} slidesPerView={1} pagination={{ clickable: true }} modules={[Pagination]}>
+              {(activeTab === 'lavagem' ? ['Simples', 'Com Cera', 'Detalhada'] : activeTab === 'higienizacao' ? ['Comum', 'Profunda'] : ['Comercial', 'Técnico']).map((title, idx) => (
+                <SwiperSlide key={idx}>
+                  <div className="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 mb-10">
+                    <h4 className="text-[#00a2c9] font-black text-lg mb-4 uppercase italic border-b border-gray-800 pb-2">{title}</h4>
+                    <ul className="space-y-4">
+                      {(activeTab === 'lavagem' ? lavagemResumo : activeTab === 'higienizacao' ? higienizacaoResumo : polimentoResumo).map((f, i) => {
+                        const isIncluded = activeTab === 'lavagem' ? (idx === 0 ? f.s : idx === 1 ? f.c : f.d) : activeTab === 'higienizacao' ? (idx === 0 ? f.c : f.p) : (idx === 0 ? f.c : f.t);
+                        return (
+                          <li key={i} className={`flex gap-3 text-sm ${isIncluded ? 'text-gray-200' : 'text-gray-700 opacity-40'}`}>
+                            {isIncluded ? <Check size={18} className="text-[#00a2c9] shrink-0" /> : <X size={18} className="shrink-0" />}
+                            <span className={isIncluded ? '' : 'line-through'}>{f.name}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+
+          {/* Versão Desktop (Tabela) */}
+          <div className="hidden md:block overflow-x-auto bg-gray-900/30 rounded-3xl border border-gray-800 p-4">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-gray-800">
+                  <th className="py-4 px-4 text-gray-400 font-medium">O que está incluso?</th>
+                  {activeTab === 'lavagem' && ['Simples', 'Com Cera', 'Detalhada'].map(t => <th key={t} className="py-4 px-4 text-[#00a2c9] font-bold text-center uppercase text-xs">{t}</th>)}
+                  {activeTab === 'higienizacao' && ['Comum', 'Profunda'].map(t => <th key={t} className="py-4 px-4 text-[#00a2c9] font-bold text-center uppercase text-xs">{t}</th>)}
+                  {activeTab === 'polimento' && ['Comercial', 'Técnico'].map(t => <th key={t} className="py-4 px-4 text-[#00a2c9] font-bold text-center uppercase text-xs">{t}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {(activeTab === 'lavagem' ? lavagemResumo : activeTab === 'higienizacao' ? higienizacaoResumo : polimentoResumo).map((f, i) => (
+                  <tr key={i} className="border-b border-gray-900 hover:bg-white/5 transition-colors">
+                    <td className="py-4 px-4 text-gray-300 text-sm">{f.name}</td>
+                    {activeTab === 'lavagem' && [f.s, f.c, f.d].map((val, idx) => <td key={idx} className="py-4 px-4 text-center">{val ? <Check className="inline text-[#00a2c9]" size={18} /> : <X className="inline text-gray-800" size={18} />}</td>)}
+                    {activeTab === 'higienizacao' && [f.c, f.p].map((val, idx) => <td key={idx} className="py-4 px-4 text-center">{val ? <Check className="inline text-[#00a2c9]" size={18} /> : <X className="inline text-gray-800" size={18} />}</td>)}
+                    {activeTab === 'polimento' && [f.c, f.t].map((val, idx) => <td key={idx} className="py-4 px-4 text-center">{val ? <Check className="inline text-[#00a2c9]" size={18} /> : <X className="inline text-gray-800" size={18} />}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* GALERIA ATUALIZADA */}
+        <div className="mt-24 w-full relative">
+          <Swiper
+            effect={'coverflow'}
+            grabCursor={true}
+            centeredSlides={true}
+            slidesPerView={5}
+            loop={true}
+            coverflowEffect={{ rotate: 0, stretch: -50, depth: 300, modifier: 1, slideShadows: false }}
+            modules={[EffectCoverflow, Pagination]}
+            className="w-full py-10"
+            breakpoints={{
+              320: { slidesPerView: 3, coverflowEffect: { stretch: -30, depth: 200 } },
+              1024: { slidesPerView: 5 }
+            }}
+          >
+            {portfolioImages.map((image, index) => (
+              <SwiperSlide key={index} className="flex justify-center items-center">
+                <img src={image.src || image} alt={`Portfólio ${index + 1}`} className="max-h-full max-w-full object-contain rounded-lg" />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        <div className="text-center mt-4 mb-10">
+          <a onClick={() => setIsPortfolioModalOpen(true)} className="text-[#00a2c9] font-bold text-lg cursor-pointer hover:underline decoration-2 underline-offset-4">
+            Clique aqui para ver o portfólio completo
+          </a>
         </div>
       </section>
 
+      <style>{`
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+        .animate-scroll-left { display: flex; width: fit-content; animation: scroll-left 65s linear infinite; }
+        .animate-scroll-right { display: flex; width: fit-content; animation: scroll-right 65s linear infinite; }
+        .swiper-pagination-bullet-active { background: #00a2c9 !important; }
+        .swiper-slide { height: 500px !important; }
+        @media (max-width: 768px) { .swiper-slide { height: auto !important; } }
+      `}</style>
 
-      {/* Modal de Agendamento */}
-      {isModalOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center z-[9999] p-4"
-          onClick={closeBookingModal}
-        >
-          <div
-            className="bg-white rounded-lg shadow-2xl relative w-full max-w-4xl h-[90vh] p-2 flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex justify-between items-center pb-2 border-b">
-              <h4 className="text-lg font-semibold text-gray-700 ml-2">Agendar: {selectedService?.title}</h4>
-              <button onClick={closeBookingModal} className="text-2xl font-bold text-gray-600 hover:text-gray-900 pr-2">&times;</button>
+      {/* MODAL AGENDA DINÂMICO */}
+      {isModalOpen && selectedService && (
+        <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex justify-center items-center z-[9999] p-4" onClick={() => setIsModalOpen(false)}>
+          <div className="bg-white rounded-2xl shadow-2xl relative w-full max-w-4xl h-[90vh] p-2 flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center pb-2 border-b p-2">
+              <h4 className="text-lg font-bold text-gray-800 ml-2">Agendar: {selectedService.title}</h4>
+              <button onClick={() => setIsModalOpen(false)} className="text-3xl font-light text-gray-500 hover:text-black pr-2">&times;</button>
             </div>
             <div className="flex-grow pt-2">
-              <iframe
-                src={googleCalendarLink}
-                className="w-full h-full border-0 rounded-b-lg"
-                title="Agendamento de Serviço no Google Calendar"
-              >
-                Carregando agenda...
-              </iframe>
+              <iframe 
+                src={selectedService.calendarLink} 
+                className="w-full h-full border-0 rounded-b-xl" 
+                title="Agenda Google"
+              ></iframe>
             </div>
           </div>
         </div>
       )}
 
-
-      {/* === NOVO MODAL DE PORTFÓLIO (COM CORREÇÃO DE PADDING) === */}
+      {/* MODAL PORTFÓLIO */}
       {isPortfolioModalOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-[9999] p-4"
-          onClick={closePortfolioModal}
-        >
-          <div
-            className="bg-gray-900 rounded-lg shadow-2xl relative w-full max-w-5xl h-[90vh] p-2 flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex justify-between items-center pb-2 border-b border-gray-700">
+        <div className="fixed inset-0 bg-black/95 flex justify-center items-center z-[9999] p-4" onClick={() => setIsPortfolioModalOpen(false)}>
+          <div className="bg-gray-900 rounded-2xl shadow-2xl relative w-full max-w-6xl h-[90vh] p-2 flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center pb-2 border-b border-gray-700 p-2">
               <h4 className="text-lg font-semibold text-white ml-2">Nosso Portfólio</h4>
-              <button onClick={closePortfolioModal} className="text-3xl font-bold text-gray-300 hover:text-white pr-2">&times;</button>
+              <button onClick={() => setIsPortfolioModalOpen(false)} className="text-4xl font-light text-gray-300 hover:text-white pr-2">&times;</button>
             </div>
             <div className="flex-grow pt-4 h-full w-full">
               <Swiper
-                modules={[Navigation, Pagination]}
-                spaceBetween={50}
+                grabCursor={true}
+                centeredSlides={true}
                 slidesPerView={1}
-                navigation
+                loop={true}
+                navigation={true}
                 pagination={{ clickable: true }}
-                // CORREÇÃO APLICADA AQUI: Adicionamos 'pb-8'
-                className="w-full h-full pb-8"
-                style={{
-                  '--swiper-navigation-color': '#00a2c9',
-                  '--swiper-pagination-color': '#00a2c9',
-                } as React.CSSProperties}
+                modules={[Pagination, Navigation]}
+                className="w-full h-full"
               >
                 {portfolioImages.map((image, index) => (
-                  <SwiperSlide key={index} className="flex justify-center items-center">
-                    <img src={image} alt={`Portfólio ${index + 1}`} className="max-h-full max-w-full object-contain" />
+                  <SwiperSlide key={index} className="flex justify-center items-center h-full">
+                    <img src={image.src || image} alt={`Portfólio ${index + 1}`} className="max-h-full max-w-full object-contain rounded-lg" />
                   </SwiperSlide>
                 ))}
               </Swiper>
@@ -264,6 +322,5 @@ const ServicesSection = () => {
     </>
   );
 };
-
 
 export default ServicesSection;
