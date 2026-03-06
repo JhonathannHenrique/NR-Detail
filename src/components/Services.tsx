@@ -137,9 +137,9 @@ const ServicesSection = () => {
                 onClick={() => setActiveTab(tab)}
                 className={`flex-1 py-3 rounded-full text-xs font-bold uppercase transition-all ${activeTab === tab ? 'bg-[#00a2c9] text-white shadow-lg' : 'text-gray-500 hover:text-white'}`}
               >
-                {tab === 'lavagem' && "Lavação"}
-                {tab === 'higienizacao' && "Interior"}
-                {tab === 'polimento' && "Estética"}
+                {tab === 'lavagem' && "Lavagem"}
+                {tab === 'higienizacao' && "Higienização"}
+                {tab === 'polimento' && "Polimento"}
               </button>
             ))}
           </div>
