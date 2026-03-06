@@ -9,7 +9,7 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/effect-coverflow";
 
-// NOVAS IMAGENS IMPORTADAS
+// IMAGENS
 import pg02 from "@/assets/pg 02.png";
 import pg03 from "@/assets/pg 03.png";
 import pg04 from "@/assets/pg 04.png";
@@ -18,7 +18,6 @@ import pg06 from "@/assets/pg 06.png";
 import pg07 from "@/assets/pg 07.png";
 import pg09 from "@/assets/pg 09.png";
 
-// CORREÇÃO: Tipando como any[] para permitir o acesso a .src (comum em imports de imagem no Next.js/Webpack)
 const portfolioImages: any[] = [
   pg02, pg03, pg04, pg05, pg06, pg07, pg09
 ];
@@ -31,55 +30,19 @@ type Service = {
 };
 
 const ServicesSection = () => {
-  const [activeTab, setActiveTab] = useState<'lavagem' | 'higienizacao' | 'polimento'>('lavagem');
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [isPortfolioModalOpen, setIsPortfolioModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'lavagem' | 'higienizacao' | 'polimento'>('lavagem');
 
-  // Mapeamento dos serviços com todos os links atualizados
   const servicesData: Service[] = [
-    { 
-        id: "lavagem-comum", 
-        title: "Lavagem Comum", 
-        description: "2 horas", 
-        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3j8tHxemtodEAcX1dzQHs64mWPHwBFV-DYVOZszXKsNAf3Vi43UHK28-yihcBOKs3yHQA5RcAl?gv=true" 
-    },
-    { 
-        id: "lavagem-plus", 
-        title: "Lavagem Plus", 
-        description: "3 horas", 
-        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0RDbpj9FWrKYw1RmmCWnJnMB_DFSn159b1PHCLj6NBgTfmxLjFJJKJShIbrFvEyeeU8S8VrvxD?gv=true" 
-    },
-    { 
-        id: "lavagem-detalhada", 
-        title: "Lavagem Detalhada", 
-        description: "5 horas", 
-        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ09VF1QTnKA0ttgWOcKoRpYJ1XEt31yfze7_qZiokRuJDqUNFQoaMfxdD6ENf7rxsOurbx-J6Oy?gv=true" 
-    },
-    { 
-        id: "polimento-comercial", 
-        title: "Polimento Comercial", 
-        description: "1 dia", 
-        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ24m4ym474vcZb3Z8iCIN4ULIueBoRqgfyLVO8Ng2kMyRt2SoJTPU4fXDH5duAtR0r7zLWQz2uT?gv=true" 
-    },
-    { 
-        id: "polimento-tecnico", 
-        title: "Polimento Técnico", 
-        description: "1 dia", 
-        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3T9cDqDvhWz7ds0pdS0I0FYK3ejoR3Ufb1wgSNe3wNdWMtu5NB0s4AYrnLHsL8TIqiSdn0Pe-o?gv=true" 
-    },
-    { 
-        id: "higienizacao", 
-        title: "Higienização", 
-        description: "2 dias", 
-        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3S6tugFZ01nO6x-Ii2PzxlrtYUOdaXNpUkGAVTCy9faEbnjlfVoOhtasAJ_ZDJn-BVPpj7z3Qn?gv=true" 
-    },
-    { 
-        id: "polimento-e-higienizacao", 
-        title: "Polimento + Higienização", 
-        description: "3 dias", 
-        calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ38ffZu_v2_M0kXFkPY2U2C-ElaH2OhcOQTKdP75FVBc8gJ_l90rF-PZcfHdsCqZngq2Czob_8p?gv=true" 
-    }
+    { id: "lavagem-comum", title: "Lavagem Comum", description: "2 horas", calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3j8tHxemtodEAcX1dzQHs64mWPHwBFV-DYVOZszXKsNAf3Vi43UHK28-yihcBOKs3yHQA5RcAl?gv=true" },
+    { id: "lavagem-plus", title: "Lavagem Plus", description: "3 horas", calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0RDbpj9FWrKYw1RmmCWnJnMB_DFSn159b1PHCLj6NBgTfmxLjFJJKJShIbrFvEyeeU8S8VrvxD?gv=true" },
+    { id: "lavagem-detalhada", title: "Lavagem Detalhada", description: "5 horas", calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ09VF1QTnKA0ttgWOcKoRpYJ1XEt31yfze7_qZiokRuJDqUNFQoaMfxdD6ENf7rxsOurbx-J6Oy?gv=true" },
+    { id: "polimento-comercial", title: "Polimento Comercial", description: "1 dia", calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ24m4ym474vcZb3Z8iCIN4ULIueBoRqgfyLVO8Ng2kMyRt2SoJTPU4fXDH5duAtR0r7zLWQz2uT?gv=true" },
+    { id: "polimento-tecnico", title: "Polimento Técnico", description: "1 dia", calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3T9cDqDvhWz7ds0pdS0I0FYK3ejoR3Ufb1wgSNe3wNdWMtu5NB0s4AYrnLHsL8TIqiSdn0Pe-o?gv=true" },
+    { id: "higienizacao", title: "Higienização", description: "2 dias", calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3S6tugFZ01nO6x-Ii2PzxlrtYUOdaXNpUkGAVTCy9faEbnjlfVoOhtasAJ_ZDJn-BVPpj7z3Qn?gv=true" },
+    { id: "polimento-e-higienizacao", title: "Polimento + Higienização", description: "3 dias", calendarLink: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ38ffZu_v2_M0kXFkPY2U2C-ElaH2OhcOQTKdP75FVBc8gJ_l90rF-PZcfHdsCqZngq2Czob_8p?gv=true" }
   ];
 
   const lavagemResumo = [
@@ -162,9 +125,9 @@ const ServicesSection = () => {
 
         {/* Tabelas de Detalhes Técnicos */}
         <div className="container mx-auto px-6 mt-24">
-          <div className="text-center mb-10">
+            {/* ... o código da tabela e tabs continua igual ao seu anterior ... */}
+            <div className="text-center mb-10">
             <h3 className="text-3xl font-black text-white uppercase tracking-tighter italic">Detalhes Técnicos</h3>
-            <p className="text-gray-400 text-sm mt-2">Escolha a categoria e compare os níveis de cuidado</p>
           </div>
 
           <div className="flex justify-center gap-2 mb-12 bg-gray-900/50 p-1.5 rounded-full max-w-md mx-auto border border-gray-800">
@@ -181,11 +144,10 @@ const ServicesSection = () => {
             ))}
           </div>
 
-          {/* Versão Mobile (Cards) */}
           <div className="md:hidden">
             <Swiper spaceBetween={20} slidesPerView={1} pagination={{ clickable: true }} modules={[Pagination]}>
               {(activeTab === 'lavagem' ? ['Simples', 'Com Cera', 'Detalhada'] : activeTab === 'higienizacao' ? ['Comum', 'Profunda'] : ['Comercial', 'Técnico']).map((title, idx) => (
-                <SwiperSlide key={idx}>
+                <SwiperSlide key={idx} className="!h-auto">
                   <div className="bg-gray-900/80 border border-gray-800 rounded-3xl p-6 mb-10">
                     <h4 className="text-[#00a2c9] font-black text-lg mb-4 uppercase italic border-b border-gray-800 pb-2">{title}</h4>
                     <ul className="space-y-4">
@@ -205,7 +167,6 @@ const ServicesSection = () => {
             </Swiper>
           </div>
 
-          {/* Versão Desktop (Tabela) */}
           <div className="hidden md:block overflow-x-auto bg-gray-900/30 rounded-3xl border border-gray-800 p-4">
             <table className="w-full border-collapse text-left">
               <thead>
@@ -230,25 +191,48 @@ const ServicesSection = () => {
           </div>
         </div>
 
-        {/* GALERIA ATUALIZADA */}
+        {/* GALERIA - ESTILO QUADRADO E GRANDE (COMO NA IMAGEM) */}
         <div className="mt-24 w-full relative">
           <Swiper
             effect={'coverflow'}
             grabCursor={true}
             centeredSlides={true}
-            slidesPerView={5}
             loop={true}
-            coverflowEffect={{ rotate: 0, stretch: -50, depth: 300, modifier: 1, slideShadows: false }}
+            coverflowEffect={{ 
+              rotate: 0, 
+              stretch: 0, 
+              depth: 150, 
+              modifier: 2, 
+              slideShadows: false 
+            }}
             modules={[EffectCoverflow, Pagination]}
-            className="w-full py-10"
+            className="w-full py-12"
             breakpoints={{
-              320: { slidesPerView: 3, coverflowEffect: { stretch: -30, depth: 200 } },
-              1024: { slidesPerView: 5 }
+              320: { 
+                slidesPerView: 1.15, // Quase tela cheia lateralmente
+                spaceBetween: 10
+              },
+              768: { 
+                slidesPerView: 3,
+                spaceBetween: 30
+              },
+              1024: { 
+                slidesPerView: 4,
+                spaceBetween: 40
+              }
             }}
           >
             {portfolioImages.map((image, index) => (
-              <SwiperSlide key={index} className="flex justify-center items-center">
-                <img src={image.src || image} alt={`Portfólio ${index + 1}`} className="max-h-full max-w-full object-contain rounded-lg" />
+              <SwiperSlide key={index} className="flex justify-center items-center overflow-visible">
+                <div className="portfolio-card w-full aspect-square relative group">
+                  <img 
+                    src={image.src || image} 
+                    alt={`Portfólio ${index + 1}`} 
+                    className="w-full h-full object-cover rounded-[2rem] border-2 border-gray-800 transition-all duration-500 group-[.swiper-slide-active]:border-[#00a2c9]" 
+                  />
+                  {/* Overlay de Brilho azul para o slide ativo */}
+                  <div className="absolute inset-0 rounded-[2rem] shadow-[0_0_30px_rgba(0,162,201,0)] transition-all duration-500 group-[.swiper-slide-active]:shadow-[0_0_50px_rgba(0,162,201,0.5)] pointer-events-none"></div>
+                </div>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -266,12 +250,27 @@ const ServicesSection = () => {
         @keyframes scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
         .animate-scroll-left { display: flex; width: fit-content; animation: scroll-left 65s linear infinite; }
         .animate-scroll-right { display: flex; width: fit-content; animation: scroll-right 65s linear infinite; }
-        .swiper-pagination-bullet-active { background: #00a2c9 !important; }
-        .swiper-slide { height: 500px !important; }
-        @media (max-width: 768px) { .swiper-slide { height: auto !important; } }
+        .swiper-pagination-bullet { background: #333 !important; opacity: 1; }
+        .swiper-pagination-bullet-active { background: #00a2c9 !important; width: 25px; border-radius: 10px; }
+        
+        /* Ajuste de escala para o slide central */
+        .swiper-slide {
+          transition: transform 0.5s ease;
+          transform: scale(0.85); /* Os slides laterais ficam menores */
+        }
+        .swiper-slide-active {
+          transform: scale(1.05); /* O slide central fica maior */
+          z-index: 10;
+        }
+
+        .portfolio-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
       `}</style>
 
-      {/* MODAL AGENDA DINÂMICO */}
+      {/* MODAL AGENDA */}
       {isModalOpen && selectedService && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex justify-center items-center z-[9999] p-4" onClick={() => setIsModalOpen(false)}>
           <div className="bg-white rounded-2xl shadow-2xl relative w-full max-w-4xl h-[90vh] p-2 flex flex-col" onClick={(e) => e.stopPropagation()}>
@@ -280,38 +279,25 @@ const ServicesSection = () => {
               <button onClick={() => setIsModalOpen(false)} className="text-3xl font-light text-gray-500 hover:text-black pr-2">&times;</button>
             </div>
             <div className="flex-grow pt-2">
-              <iframe 
-                src={selectedService.calendarLink} 
-                className="w-full h-full border-0 rounded-b-xl" 
-                title="Agenda Google"
-              ></iframe>
+              <iframe src={selectedService.calendarLink} className="w-full h-full border-0 rounded-b-xl" title="Agenda Google"></iframe>
             </div>
           </div>
         </div>
       )}
 
-      {/* MODAL PORTFÓLIO */}
+      {/* MODAL PORTFÓLIO TELA CHEIA */}
       {isPortfolioModalOpen && (
-        <div className="fixed inset-0 bg-black/95 flex justify-center items-center z-[9999] p-4" onClick={() => setIsPortfolioModalOpen(false)}>
-          <div className="bg-gray-900 rounded-2xl shadow-2xl relative w-full max-w-6xl h-[90vh] p-2 flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex justify-between items-center pb-2 border-b border-gray-700 p-2">
-              <h4 className="text-lg font-semibold text-white ml-2">Nosso Portfólio</h4>
-              <button onClick={() => setIsPortfolioModalOpen(false)} className="text-4xl font-light text-gray-300 hover:text-white pr-2">&times;</button>
+        <div className="fixed inset-0 bg-black/95 flex justify-center items-center z-[9999] p-2 md:p-4" onClick={() => setIsPortfolioModalOpen(false)}>
+          <div className="bg-gray-900 rounded-3xl shadow-2xl relative w-full max-w-6xl h-[85vh] md:h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center p-6 border-b border-gray-800">
+              <h4 className="text-xl font-bold text-white uppercase italic">Portfólio Detalhado</h4>
+              <button onClick={() => setIsPortfolioModalOpen(false)} className="text-4xl font-light text-gray-400 hover:text-white">&times;</button>
             </div>
-            <div className="flex-grow pt-4 h-full w-full">
-              <Swiper
-                grabCursor={true}
-                centeredSlides={true}
-                slidesPerView={1}
-                loop={true}
-                navigation={true}
-                pagination={{ clickable: true }}
-                modules={[Pagination, Navigation]}
-                className="w-full h-full"
-              >
+            <div className="flex-grow overflow-hidden relative">
+              <Swiper grabCursor={true} centeredSlides={true} slidesPerView={1} loop={true} navigation={true} pagination={{ clickable: true }} modules={[Pagination, Navigation]} className="w-full h-full">
                 {portfolioImages.map((image, index) => (
-                  <SwiperSlide key={index} className="flex justify-center items-center h-full">
-                    <img src={image.src || image} alt={`Portfólio ${index + 1}`} className="max-h-full max-w-full object-contain rounded-lg" />
+                  <SwiperSlide key={index} className="flex justify-center items-center !h-full">
+                    <img src={image.src || image} alt={`Portfólio ${index + 1}`} className="max-h-full max-w-full object-contain p-4" />
                   </SwiperSlide>
                 ))}
               </Swiper>
